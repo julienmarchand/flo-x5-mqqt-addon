@@ -1,0 +1,29 @@
+name: "Flo X5 MQTT"
+version: "1.0.0"
+slug: "flo_x5_mqtt"
+description: "Bridge for Flo X5 EV charger to Home Assistant via MQTT"
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+startup: application
+boot: auto
+options:
+  flo_username: ""
+  flo_password: ""
+  flo_station_name: "AAE-00123"
+  hass_mqtt_host: "core-mosquitto"
+  hass_mqtt_port: 1883
+  hass_mqtt_username: ""
+  hass_mqtt_password: ""
+  log_level: "INFO"
+schema:
+  flo_username: str
+  flo_password: password
+  flo_station_name: str
+  hass_mqtt_host: str
+  hass_mqtt_port: int
+  hass_mqtt_username: str
+  hass_mqtt_password: password
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
