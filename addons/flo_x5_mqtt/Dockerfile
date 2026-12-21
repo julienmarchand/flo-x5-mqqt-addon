@@ -18,6 +18,10 @@ RUN apk add --no-cache git \
       "ha_mqtt_discoverable==0.13.0" \
       "pkce==1.0.3"
 
+# Local patch over upstream flo_client/device.py: adds Power (W) and a
+# lifetime Total Energy (kWh) sensor for the Energy dashboard, and keeps
+# energy updated after a session stops. Re-check it when bumping FLO_COMMIT.
+COPY device.py /app/flo_client/device.py
 COPY run.py /run.py
 
 # ENTRYPOINT, not CMD: the previous base image set an ENTRYPOINT that
