@@ -1,5 +1,5 @@
 name: "Flo X5 MQTT"
-version: "1.0.0"
+version: "1.0.1"
 slug: "flo_x5_mqtt"
 description: "Bridge for Flo X5 EV charger to Home Assistant via MQTT"
 arch:
@@ -23,7 +23,7 @@ schema:
   flo_password: password
   flo_station_name: str
   hass_mqtt_host: str
-  hass_mqtt_port: int
+  hass_mqtt_port: port
   hass_mqtt_username: str
   hass_mqtt_password: password
   log_level: list(DEBUG|INFO|WARNING|ERROR)

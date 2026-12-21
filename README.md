@@ -38,3 +38,15 @@ Credentials belong in the add-on's Configuration tab only. Never commit them.
 If this repo is public, add `https://github.com/julienmarchand/homeassistant` under
 Add-on Store, menu, Repositories, and install without copying files by hand. The repo is
 currently private, so use the local-add-on steps above.
+
+#### Security notes
+
+- The image is built from upstream source at a pinned, reviewed commit (`FLO_COMMIT` in the
+  `Dockerfile`) on a current `python:3.11-alpine` base, not from the unpinned
+  `glavoie84/flo-x5-mqtt:latest` image. To update, review the upstream diff, bump
+  `FLO_COMMIT` and the add-on `version`, then **Rebuild**. Rebuilding also picks up base-image
+  security patches.
+- The daemon keeps a flo.ca refresh token (full account access) in the add-on's data folder.
+  `run.py` restricts it to owner-only permissions, but it and your password are included in
+  HA backups, so keep backup encryption on.
+- Never put credentials in files in this repo or in `/addons/`. Use the Configuration tab.
