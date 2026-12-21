@@ -169,3 +169,7 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Home Assistant add-on secrets: configure these in the add-on UI, never commit them
+creds.json
+*.secret
